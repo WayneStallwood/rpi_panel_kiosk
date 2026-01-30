@@ -1,15 +1,19 @@
 # Raspberry Pi Home Assistant Kiosk - Automated Setup
 
-This script automates the complete configuration of a Raspberry Pi as a Home Assistant kiosk display, based on the [PiMyLifeUp guide](https://pimylifeup.com/raspberry-pi-home-assistant-kiosk/).
+This script automates the complete configuration of a Raspberry Pi as a Home Assistant kiosk display, based on: 
+[My Setup Guide](http://objectifyd.xyz/HomeAssistant/Home_Panel.html)
+and
+[PiMyLifeUp guide](https://pimylifeup.com/raspberry-pi-home-assistant-kiosk/).
 
 ## Prerequisites
 
 - Raspberry Pi (3, 4, or 5 recommended)
-- Raspberry Pi OS Lite installed
+- Raspberry Pi OS installed
 - SSH access enabled
-- Network connection (Ethernet recommended)
+- Network connection
 - Home Assistant instance already running on your network
 - Optional: Touchscreen display
+- Optional: PIR Sensor for Auto-sleep/wake
 
 ## Quick Start
 
@@ -72,19 +76,19 @@ After the Pi reboots:
 
 ```bash
 # Start the kiosk
-sudo systemctl start kiosk.service
+sudo systemctl start panel.service
 
 # Stop the kiosk
-sudo systemctl stop kiosk.service
+sudo systemctl stop panel.service
 
 # Restart the kiosk
-sudo systemctl restart kiosk.service
+sudo systemctl restart panel.service
 
 # Disable auto-start
-sudo systemctl disable kiosk.service
+sudo systemctl disable panel.service
 
 # View logs
-sudo journalctl -u kiosk.service -f
+sudo journalctl -u panel.service -f
 ```
 
 ## Customization
@@ -140,12 +144,12 @@ Enable "Auto-show when editing text" option.
 ## Hardware Recommendations
 
 - **Raspberry Pi 4 or 5** - Better performance than Pi 3
-- **Wired Ethernet** - More reliable than WiFi
 - **Official Power Supply** - Prevents undervoltage issues
 - **Quality SD Card** - Class 10 or better for reliability
 
 ## Security Notes
 
+- This is not safe for public Kiosk use
 - Change default passwords before deployment
 - Use HTTPS for Home Assistant if exposed to internet
 - Keep system updated: `sudo apt update && sudo apt upgrade`
